@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-    
+
     let currentCategory = "fridges";
     let chatHistory = []; // Unified memory state
 
-    const GEMINI_API_KEY = "AIzaSyDZ3w8Gaj2xgw8DB7_WM43sPqzjCofQK84";
-    
+    const GEMINI_API_KEY = window.ENV.GEMINI_API_KEY;
+
     const SYSTEM_INSTRUCTION = `You are an AI Home Appliance Recommender.
 Your primary goal is to suggest and discuss energy-efficient home appliances.
 However, you MUST act very human-like, conversational, and natural.
@@ -16,34 +16,34 @@ Adhere to the following rules:
 
     const fallbackData = {
         dishwashers: [
-            {brand: "Bosch", model: "SHPM65Z55N", type: "Built-In", volume: "2.9 gal/cycle", energy_kwh: "269"},
-            {brand: "Miele", model: "G 7106 SCU", type: "Built-In", volume: "2.2 gal/cycle", energy_kwh: "230"},
-            {brand: "KitchenAid", model: "KDTE204KPS", type: "Built-In", volume: "3.5 gal/cycle", energy_kwh: "270"},
-            {brand: "LG", model: "LDFN4542S", type: "Built-In", volume: "2.9 gal/cycle", energy_kwh: "258"},
-            {brand: "Whirlpool", model: "WDT730PAHZ", type: "Built-In", volume: "3.5 gal/cycle", energy_kwh: "270"},
-            {brand: "Samsung", model: "DW80R5060US", type: "Built-In", volume: "3.2 gal/cycle", energy_kwh: "265"},
-            {brand: "GE Profile", model: "PDT715SYNFS", type: "Built-In", volume: "3.2 gal/cycle", energy_kwh: "240"},
-            {brand: "Beko", model: "DUT25401X", type: "Built-In", volume: "2.4 gal/cycle", energy_kwh: "234"}
+            { brand: "Bosch", model: "SHPM65Z55N", type: "Built-In", volume: "2.9 gal/cycle", energy_kwh: "269" },
+            { brand: "Miele", model: "G 7106 SCU", type: "Built-In", volume: "2.2 gal/cycle", energy_kwh: "230" },
+            { brand: "KitchenAid", model: "KDTE204KPS", type: "Built-In", volume: "3.5 gal/cycle", energy_kwh: "270" },
+            { brand: "LG", model: "LDFN4542S", type: "Built-In", volume: "2.9 gal/cycle", energy_kwh: "258" },
+            { brand: "Whirlpool", model: "WDT730PAHZ", type: "Built-In", volume: "3.5 gal/cycle", energy_kwh: "270" },
+            { brand: "Samsung", model: "DW80R5060US", type: "Built-In", volume: "3.2 gal/cycle", energy_kwh: "265" },
+            { brand: "GE Profile", model: "PDT715SYNFS", type: "Built-In", volume: "3.2 gal/cycle", energy_kwh: "240" },
+            { brand: "Beko", model: "DUT25401X", type: "Built-In", volume: "2.4 gal/cycle", energy_kwh: "234" }
         ],
         washers: [
-            {brand: "LG", model: "WM4000HWA", type: "Front Load", volume: "4.5 ft³", energy_kwh: "105"},
-            {brand: "Samsung", model: "WF45R6100AP", type: "Front Load", volume: "4.5 ft³", energy_kwh: "95"},
-            {brand: "Electrolux", model: "EFLS627UTT", type: "Front Load", volume: "4.4 ft³", energy_kwh: "85"},
-            {brand: "Maytag", model: "MHW8630HC", type: "Front Load", volume: "5.0 ft³", energy_kwh: "120"},
-            {brand: "GE", model: "GFW850SPNRS", type: "Front Load", volume: "5.0 ft³", energy_kwh: "158"},
-            {brand: "Whirlpool", model: "WFW9620HC", type: "Front Load", volume: "5.0 ft³", energy_kwh: "135"},
-            {brand: "Bosch", model: "WAW285H2UC", type: "Compact Front Load", volume: "2.2 ft³", energy_kwh: "84"},
-            {brand: "Miele", model: "WWH860", type: "Compact Front Load", volume: "2.2 ft³", energy_kwh: "90"}
+            { brand: "LG", model: "WM4000HWA", type: "Front Load", volume: "4.5 ft³", energy_kwh: "105" },
+            { brand: "Samsung", model: "WF45R6100AP", type: "Front Load", volume: "4.5 ft³", energy_kwh: "95" },
+            { brand: "Electrolux", model: "EFLS627UTT", type: "Front Load", volume: "4.4 ft³", energy_kwh: "85" },
+            { brand: "Maytag", model: "MHW8630HC", type: "Front Load", volume: "5.0 ft³", energy_kwh: "120" },
+            { brand: "GE", model: "GFW850SPNRS", type: "Front Load", volume: "5.0 ft³", energy_kwh: "158" },
+            { brand: "Whirlpool", model: "WFW9620HC", type: "Front Load", volume: "5.0 ft³", energy_kwh: "135" },
+            { brand: "Bosch", model: "WAW285H2UC", type: "Compact Front Load", volume: "2.2 ft³", energy_kwh: "84" },
+            { brand: "Miele", model: "WWH860", type: "Compact Front Load", volume: "2.2 ft³", energy_kwh: "90" }
         ],
         fridges: [
-            {brand: "Samsung", model: "RF28R7351SR", type: "French Door", volume: "27.7", energy_kwh: "711"},
-            {brand: "LG", model: "LFXS26973D", type: "French Door", volume: "26.2", energy_kwh: "708"},
-            {brand: "Whirlpool", model: "WRX735SDHZ", type: "French Door", volume: "24.5", energy_kwh: "685"},
-            {brand: "GE Profile", model: "PFE28KYNFS", type: "French Door", volume: "27.7", energy_kwh: "724"},
-            {brand: "Bosch", model: "B36CT80SNS", type: "French Door", volume: "21.0", energy_kwh: "570"},
-            {brand: "Frigidaire", model: "FRFS2823AS", type: "French Door", volume: "27.8", energy_kwh: "725"},
-            {brand: "KitchenAid", model: "KRFC300ESS", type: "French Door", volume: "20.0", energy_kwh: "618"},
-            {brand: "Hisense", model: "HRF266N6CSE", type: "French Door", volume: "26.6", energy_kwh: "710"}
+            { brand: "Samsung", model: "RF28R7351SR", type: "French Door", volume: "27.7", energy_kwh: "711" },
+            { brand: "LG", model: "LFXS26973D", type: "French Door", volume: "26.2", energy_kwh: "708" },
+            { brand: "Whirlpool", model: "WRX735SDHZ", type: "French Door", volume: "24.5", energy_kwh: "685" },
+            { brand: "GE Profile", model: "PFE28KYNFS", type: "French Door", volume: "27.7", energy_kwh: "724" },
+            { brand: "Bosch", model: "B36CT80SNS", type: "French Door", volume: "21.0", energy_kwh: "570" },
+            { brand: "Frigidaire", model: "FRFS2823AS", type: "French Door", volume: "27.8", energy_kwh: "725" },
+            { brand: "KitchenAid", model: "KRFC300ESS", type: "French Door", volume: "20.0", energy_kwh: "618" },
+            { brand: "Hisense", model: "HRF266N6CSE", type: "French Door", volume: "26.6", energy_kwh: "710" }
         ]
     };
 
@@ -51,7 +51,7 @@ Adhere to the following rules:
     async function fetchAppliances(category) {
         const grid = document.getElementById("applianceGrid");
         const badge = document.getElementById("currentCategoryBadge");
-        
+
         // Update UI
         badge.textContent = category.charAt(0).toUpperCase() + category.slice(1);
         grid.innerHTML = `<div class="loading-spinner" id="gridLoading"></div>`;
@@ -64,7 +64,7 @@ Adhere to the following rules:
             const res = await fetch(url);
             if (!res.ok) throw new Error("Failed to fetch");
             const data = await res.json();
-            
+
             const appliances = data.map(item => ({
                 brand: item.brand_name || "Unknown Brand",
                 model: item.model_number || "Unknown Model",
@@ -110,7 +110,7 @@ Adhere to the following rules:
             document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
             // Add active to clicked
             e.target.classList.add("active");
-            
+
             // Fetch category
             currentCategory = e.target.getAttribute("data-cat");
             fetchAppliances(currentCategory);
@@ -129,7 +129,7 @@ Adhere to the following rules:
         // Append UI
         appendMessage("user", text);
         chatInput.value = "";
-        
+
         // Show typing indicator
         const typingId = appendTypingIndicator();
 
@@ -156,17 +156,17 @@ Adhere to the following rules:
                 const errData = await res.json();
                 throw new Error(errData.error?.message || "API Error");
             }
-            
+
             const data = await res.json();
             const responseText = data.candidates[0].content.parts[0].text;
-            
+
             // Remove typing indicator 
             removeElement(typingId);
-            
+
             // Parse & display
             const parsedHtml = marked.parse(responseText);
             appendMessage("ai", parsedHtml, true);
-            
+
             // Add to session memory so the AI remembers this next time!
             chatHistory.push({ role: "user", text: text });
             chatHistory.push({ role: "model", text: responseText });
@@ -184,7 +184,7 @@ Adhere to the following rules:
     function appendMessage(sender, content, isHtml = false) {
         const msgDiv = document.createElement("div");
         msgDiv.className = `message ${sender}-message`;
-        
+
         const avatar = document.createElement("div");
         avatar.className = "avatar";
         if (sender === "user") {
@@ -195,7 +195,7 @@ Adhere to the following rules:
 
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        
+
         if (isHtml) {
             bubble.innerHTML = content;
         } else {
@@ -205,7 +205,7 @@ Adhere to the following rules:
         msgDiv.appendChild(avatar);
         msgDiv.appendChild(bubble);
         chatWindow.appendChild(msgDiv);
-        
+
         chatWindow.scrollTop = chatWindow.scrollHeight;
     }
 
@@ -214,7 +214,7 @@ Adhere to the following rules:
         const msgDiv = document.createElement("div");
         msgDiv.className = `message ai-message`;
         msgDiv.id = id;
-        
+
         const avatar = document.createElement("div");
         avatar.className = "avatar";
         avatar.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`;
@@ -227,7 +227,7 @@ Adhere to the following rules:
         msgDiv.appendChild(bubble);
         chatWindow.appendChild(msgDiv);
         chatWindow.scrollTop = chatWindow.scrollHeight;
-        
+
         return id;
     }
 

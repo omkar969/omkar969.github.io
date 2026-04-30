@@ -1,4 +1,12 @@
-const GEMINI_API_KEY = "AIzaSyDZ3w8Gaj2xgw8DB7_WM43sPqzjCofQK84";
+const fs = require('fs');
+let GEMINI_API_KEY = "";
+try {
+    const envFile = fs.readFileSync('.env', 'utf8');
+    const match = envFile.match(/GEMINI_API_KEY="?(.*?)"?(\n|$)/);
+    if (match) GEMINI_API_KEY = match[1];
+} catch(e) {
+    console.error("Could not read .env file", e);
+}
 
 async function test() {
     const payload = {
@@ -11,7 +19,7 @@ async function test() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
         });
-        
+
         const data = await res.json();
         console.log(JSON.stringify(data, null, 2));
     } catch (e) {

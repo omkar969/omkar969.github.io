@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +10,12 @@
     <!-- Vanilla CSS -->
     <link rel="stylesheet" href="./style.css?v=2">
 </head>
+
 <body>
     <div class="mesh-bg"></div>
 
     <main class="dashboard-container">
-        
+
         <!-- Header -->
         <header class="dashboard-header card">
             <h1 class="logo">EcoSmart<span class="dot">.ai</span></h1>
@@ -26,13 +28,13 @@
                 <h2>Top Energy Star Picks</h2>
                 <span class="badge" id="currentCategoryBadge">Fridges</span>
             </div>
-            
+
             <div class="category-tabs">
                 <button class="tab-btn active" data-cat="fridges">Refrigerators</button>
                 <button class="tab-btn" data-cat="dishwashers">Dishwashers</button>
                 <button class="tab-btn" data-cat="washers">Washers</button>
             </div>
-            
+
             <div class="appliance-grid" id="applianceGrid">
                 <div class="loading-spinner" id="gridLoading"></div>
                 <!-- JS will inject cards here -->
@@ -48,20 +50,32 @@
                 </div>
                 <p class="subtitle">Ask for personalized recommendations</p>
             </div>
-            
+
             <div class="chat-window" id="chatWindow">
                 <div class="message ai-message">
                     <div class="avatar">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
                     </div>
-                    <div class="bubble">Welcome to EcoSmart. How can I assist you in finding the perfect energy-efficient appliance today?</div>
+                    <div class="bubble">Welcome to EcoSmart. How can I assist you in finding the perfect
+                        energy-efficient appliance today?</div>
                 </div>
             </div>
 
             <div class="chat-input-area">
-                <input type="text" id="chatInput" placeholder="e.g., What is the most efficient dishwasher?" autocomplete="off" />
+                <input type="text" id="chatInput" placeholder="e.g., What is the most efficient dishwasher?"
+                    autocomplete="off" />
                 <button id="sendBtn" class="primary-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
                 </button>
             </div>
         </section>
@@ -70,6 +84,8 @@
 
     <!-- Markdown Parser -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="./env.js"></script>
     <script src="./app.js?v=3"></script>
 </body>
+
 </html>
